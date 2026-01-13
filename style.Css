@@ -1,0 +1,157 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar1 article sidebar2"
+    "footer footer footer";
+  grid-template-columns: 1.5fr 3fr 1.5fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 15px;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+header.header {
+  grid-area: header;
+  background-color: #1e88e5;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(30,136,229,0.3);
+}
+
+nav.nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+nav.nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+nav.nav ul li a:hover,
+nav.nav ul li a[aria-current="page"] {
+  color: #ffeb3b;
+}
+
+.sidebar {
+  background-color: #e3f2fd;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 1px 1px 10px rgba(0,0,0,0.1);
+}
+
+.sidebar1 {
+  grid-area: sidebar1;
+}
+
+.sidebar2 {
+  grid-area: sidebar2;
+}
+
+.article {
+  grid-area: article;
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 2px 2px 15px rgba(0,0,0,0.1);
+}
+
+.article h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: #0d47a1;
+}
+
+.article p {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+
+.article figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.article figcaption {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 8px;
+}
+
+footer.footer {
+  grid-area: footer;
+  background-color: #1565c0;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  border-radius: 8px;
+  box-shadow: 0 -2px 10px rgba(21,101,192,0.4);
+  font-size: 1rem;
+}
+
+/* Link default */
+a {
+  color: #1e88e5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive mobile */
+@media screen and (max-width: 768px) {
+  .grid-container {
+    grid-template-areas:
+      "header"
+      "article"
+      "sidebar1"
+      "sidebar2"
+      "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  nav.nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+img {
+    width: 250px;
+}
+
+
+
